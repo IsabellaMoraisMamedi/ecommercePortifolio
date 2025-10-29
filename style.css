@@ -1,0 +1,521 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Paleta de Cores (Tons Pastel Suaves) */
+    --color-primary-light: #F8E8E8; /* Rosa Claro Suave */
+    --color-secondary-light: #F5F5DC; /* Bege/Creme */
+    --color-accent: #D4AF37; /* Dourado Discreto (para detalhes) */
+    --color-text-dark: #333333; /* Texto Principal Escuro */
+    --color-text-light: #666666; /* Texto Secundário */
+    --color-background: #FFFFFF; /* Fundo Branco */
+    --color-nude: #E0BBE4; /* Nude Suave */
+
+    /* Tipografia */
+    --font-primary: 'Playfair Display', serif; /* Fonte elegante para títulos */
+    --font-secondary: 'Montserrat', sans-serif; /* Fonte sóbria para corpo de texto */
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-secondary);
+    color: var(--color-text-dark);
+    background-color: var(--color-background);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-text-dark);
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--color-accent);
+}
+
+ul {
+    list-style: none;
+}
+
+/* Importação de Fontes (simulação, o usuário deve adicionar a tag link no HTML) */
+/* @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap'); */
+
+/* Estrutura Comum */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 0;
+}
+
+.section-title, .page-title {
+    font-family: var(--font-primary);
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--color-text-dark);
+}
+
+/* Botões */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid var(--color-text-dark);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--color-text-dark);
+    color: var(--color-background);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-text-dark);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-text-dark);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-primary-light);
+    border-color: var(--color-primary-light);
+}
+
+.btn-whatsapp {
+    background-color: #25D366; /* Verde WhatsApp */
+    color: white;
+    border: none;
+}
+
+.btn-whatsapp:hover {
+    background-color: #128C7E;
+    color: white;
+}
+
+/* Header (Minimalista, Mobile-First)*/
+
+.header {
+    background-color: var(--color-background);
+    border-bottom: 1px solid var(--color-secondary-light);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%; /* Ajuste para mobile-first */
+}
+
+.logo a {
+    font-family: var(--font-primary);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--color-text-dark);
+}
+
+.menu-toggle {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--color-text-dark);
+    padding: 0.5rem;
+}
+
+.nav-list {
+    display: none; /* Escondido por padrão em mobile */
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 100%;
+    background-color: var(--color-background);
+    border-top: 1px solid var(--color-secondary-light);
+    padding: 1rem 0;
+    text-align: center;
+}
+
+.nav-list.active {
+    display: flex;
+}
+
+.nav-list li a {
+    display: block;
+    padding: 0.75rem 1rem;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+/* Footer */
+
+.footer {
+    background-color: var(--color-secondary-light);
+    color: var(--color-text-light);
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 3rem;
+}
+
+.footer p {
+    font-size: 0.8rem;
+}
+
+/*Media Queries (Desktop) */
+
+@media (min-width: 768px) {
+    .header .container {
+        padding: 1.5rem 0;
+    }
+
+    .menu-toggle {
+        display: none; /* Esconder menu hambúrguer no desktop */
+    }
+
+    .nav-list {
+        display: flex;
+        flex-direction: row;
+        position: static;
+        width: auto;
+        border-top: none;
+        padding: 0;
+    }
+
+    .nav-list li a {
+        padding: 0 1rem;
+    }
+}
+
+/* Home Page */
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: 80vh; /* Altura para destaque */
+    overflow: hidden;
+    margin-bottom: 3rem;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: var(--color-text-dark);
+    background-color: rgba(255, 255, 255, 0.6); /* Fundo semi-transparente para leitura */
+    padding: 2rem;
+    border-radius: 5px;
+}
+
+.hero-subtitle {
+    font-family: var(--font-secondary);
+    font-size: 1rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.hero-title {
+    font-family: var(--font-primary);
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+/* Destaques de Categoria */
+.category-highlights {
+    padding: 2rem 0;
+}
+
+.highlight-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    text-align: center;
+}
+
+.highlight-item {
+    background-color: var(--color-primary-light);
+    padding: 1rem;
+    border-radius: 5px;
+}
+
+.highlight-image {
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    border-radius: 5px;
+}
+
+.highlight-text {
+    font-family: var(--font-primary);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+/* Produtos Page*/
+
+.page-title {
+    margin-top: 2rem;
+}
+
+.filter-controls {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.filter-controls label {
+    font-weight: 600;
+    margin-right: 0.5rem;
+}
+
+#category-filter {
+    padding: 0.5rem;
+    border: 1px solid var(--color-text-light);
+    border-radius: 5px;
+    font-family: var(--font-secondary);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.product-card {
+    border: 1px solid var(--color-secondary-light);
+    border-radius: 5px;
+    overflow: hidden;
+    text-align: center;
+    transition: box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.product-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+
+.product-info {
+    padding: 1rem;
+}
+
+.product-name {
+    font-family: var(--font-primary);
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.product-description {
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    height: 40px; /* Altura fixa para manter o grid alinhado */
+    overflow: hidden;
+}
+
+.product-price {
+    font-weight: 700;
+    color: var(--color-text-dark);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.btn-add-to-cart {
+    width: 100%;
+}
+
+/* Carrinho Page*/
+
+.cart-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2rem 0;
+}
+
+.cart-items {
+    flex-grow: 1;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--color-secondary-light);
+    padding: 1rem 0;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.cart-item-image {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    margin-right: 1rem;
+    border-radius: 5px;
+}
+
+.cart-item-details {
+    flex-grow: 1;
+}
+
+.cart-item-name {
+    font-family: var(--font-primary);
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.cart-item-price {
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+}
+
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+    margin-top: 0.5rem;
+}
+
+.cart-item-controls label {
+    margin-right: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.item-quantity {
+    width: 50px;
+    padding: 0.3rem;
+    border: 1px solid var(--color-secondary-light);
+    border-radius: 3px;
+    text-align: center;
+    margin-right: 1rem;
+}
+
+.btn-remove {
+    background: none;
+    border: none;
+    color: #CC0000;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.btn-remove:hover {
+    color: #FF0000;
+}
+
+.cart-item-total {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.cart-summary {
+    background-color: var(--color-primary-light);
+    padding: 1.5rem;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.cart-summary h3 {
+    font-family: var(--font-primary);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.cart-summary p {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+.empty-cart-message {
+    text-align: center;
+    padding: 3rem;
+    font-size: 1.2rem;
+    color: var(--color-text-light);
+}
+
+/* Media Queries para Desktop */
+@media (min-width: 768px) {
+    /* Home Page */
+    .hero-content {
+        padding: 3rem 4rem;
+    }
+
+    .hero-title {
+        font-size: 4.5rem;
+    }
+
+    .highlight-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Produtos Page */
+    .product-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    /* Carrinho Page */
+    .cart-container {
+        flex-direction: row;
+    }
+
+    .cart-items {
+        width: 70%;
+    }
+
+    .cart-summary {
+        width: 30%;
+        align-self: flex-start;
+    }
+
+    .cart-item {
+        justify-content: space-between;
+    }
+
+    .cart-item-details {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cart-item-controls {
+        margin-top: 0;
+    }
+}
